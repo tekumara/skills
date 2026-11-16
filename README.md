@@ -13,6 +13,7 @@ My agent skills and prompts.
 | [govuk-style](skills/govuk-style/SKILL.md) | Write and edit in GOV.UK / GDS house style for clear, accessible prose. |
 | [jj-commit](skills/jj-commit/SKILL.md) | Commit Jujutsu working-copy changes, push existing bookmarks, or commit and push only when explicitly requested. |
 | [jj-workspace-management](skills/jj-workspace-management/SKILL.md) | Manage Jujutsu workspaces for isolated task execution, rebases, conflict resolution, and cleanup. |
+| [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) | Format agent-authored comments on GitHub pull requests. |
 | [mermaid-export](skills/mermaid-export/SKILL.md) | Extract Mermaid diagrams from Markdown documents or raw Mermaid files and render them to PNG or SVG. |
 | [narrate-changes](skills/narrate-changes/SKILL.md) | Rechunk changes into a narrative-quality change history. |
 

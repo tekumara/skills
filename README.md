@@ -21,5 +21,6 @@ My agent skills and prompts.
 
 | Prompt | Description |
 | --- | --- |
+| [complexity-gate](prompts/complexity-gate.md) | Gate scope-expanding complexity for speculative race or security edge cases. Inspired by [this tweet](https://x.com/davekiss/status/2113363042247512161?s=12). |
 | [narrate-changes](prompts/narrate-changes.md) | Rechunk changes into a narrative-quality change history. |
 | [session-retro](prompts/session-retro.md) | Analyze the previous session for wrong turns and repo improvements. |

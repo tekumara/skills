@@ -12,10 +12,9 @@ stow -vv -d "$SCRIPT_DIR" skills -t ~/.agents/skills
 stow -vv -d "$SCRIPT_DIR" prompts -t ~/.pi/agent/prompts
 
 # register skills directory in Antigravity's global skills manifest
-# (Antigravity ignores symlinks in ~/.agents/skills/)
 ANTIGRAVITY_SKILLS_MANIFEST="${HOME}/.gemini/config/skills.json"
 mkdir -p "$(dirname -- "$ANTIGRAVITY_SKILLS_MANIFEST")"
-python3 - "$ANTIGRAVITY_SKILLS_MANIFEST" "$SCRIPT_DIR/skills" <<'PY'
+python3 - "$ANTIGRAVITY_SKILLS_MANIFEST" "$HOME/.agents/skills" <<'PY'
 import json
 import os
 import sys
@@ -43,12 +42,19 @@ def same_path(path):
     if not isinstance(path, str):
         return False
     expanded = os.path.expanduser(path)
+    if not os.path.isabs(expanded):
+        # Antigravity resolves personal-manifest paths from its config directory.
+        expanded = os.path.join(os.path.dirname(manifest_path), expanded)
     return (
         os.path.normpath(expanded) == skills_dir
         or os.path.realpath(expanded) == skills_real
     )
 
-if any(isinstance(entry, dict) and same_path(entry.get("path")) for entry in entries):
+
+if any(
+    isinstance(entry, dict) and same_path(entry.get("path"))
+    for entry in entries
+):
     print(f"Already registered {skills_dir} in {manifest_path}")
     sys.exit(0)
 

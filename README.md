@@ -7,6 +7,7 @@ My agent skills and prompts.
 | Skill | Description |
 | --- | --- |
 | [add-release-please](skills/add-release-please/SKILL.md) | Add release-please automation to a repository that uses GitHub Actions for releases or package publishing. |
+| [clean-copy](skills/clean-copy/SKILL.md) | Remove unnecessary interface copy and keep what users need. |
 | [explain](skills/explain/SKILL.md) | Guided tour of changes or codebase that explains how things work conceptually. |
 | [file-pr](skills/file-pr/SKILL.md) | File a concise pull request. |
 | [github-pr-comments](skills/github-pr-comments/SKILL.md) | Add and verify GitHub PR comments, including inline comments in pending reviews. |

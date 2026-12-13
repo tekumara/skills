@@ -17,6 +17,7 @@ My agent skills and prompts.
 | [leaving-pr-comments](skills/leaving-pr-comments/SKILL.md) | Format agent-authored comments on GitHub pull requests. |
 | [mermaid-export](skills/mermaid-export/SKILL.md) | Extract Mermaid diagrams from Markdown documents or raw Mermaid files and render them to PNG or SVG. |
 | [narrate-changes](skills/narrate-changes/SKILL.md) | Rechunk changes into a narrative-quality change history. |
+| [parnas-architecture-review](skills/parnas-architecture-review/SKILL.md) | Reconsider and simplify architecture from product needs using Parnas's information-hiding lens. |
 | [simplify](skills/simplify/SKILL.md) | Review a diff for simplifications that reduce code. |
 | [the-master-prompt](skills/the-master-prompt/SKILL.md) | Rethink, simplify, and verify any project using the master prompt. |
 

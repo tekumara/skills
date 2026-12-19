@@ -1,14 +1,15 @@
 ---
 name: push-and-thank
-description: Commit any uncommitted work with rationale, push to the current PR branch, and post a short, polite comment thanking the PR author with the added commits (unquoted short SHAs) and rationale.
+description: Trigger only when the user explicitly says "push and thank".
 disable-model-invocation: true
 ---
 
 # Push and Thank
 
 Commit any uncommitted work with rationale, push the added commits to the
-current pull request, and post a short, polite comment thanking the PR author
-with the commits added and why.
+current pull request, post a short, polite comment thanking the PR author
+with the commits added and why, and enable GitHub auto-merge unless explicitly
+told not to.
 
 ## Steps
 
@@ -55,9 +56,26 @@ with the commits added and why.
      file via `--body-file`) so untrusted text is never interpolated into shell
      source.
 
-5. **Verify and report.**
+5. **Enable auto-merge (unless told not to).**
+   - Enable GitHub auto-merge unless the user explicitly asks otherwise.
+     Invoking this skill authorises this without separate confirmation,
+     including an immediate merge if all required checks and approvals already
+     pass.
+   - Use the repository's merge convention, defaulting to squash:
+     ```bash
+     gh pr merge <url> --auto --squash
+     ```
+   - Verify that auto-merge is enabled, the PR is in the merge queue, or it has
+     already merged. If it cannot be enabled, report why rather than silently
+     skipping it.
+   - Keep required checks and approvals in force: do not use `--admin`, bypass
+     branch protection, or mark a draft ready merely to enable auto-merge.
+
+6. **Verify and report.**
    - Confirm `gh pr comment` returned the posted comment URL.
-   - Report the PR URL, the pushed commits (short SHAs), and the comment URL.
+   - Report the PR URL, the pushed commits (short SHAs), the comment URL, and
+     whether auto-merge is enabled, the PR is queued or already merged, skipped
+     because the user asked not to, or could not be enabled (with the reason).
 
 ## Example comment body
 

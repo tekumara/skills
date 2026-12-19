@@ -20,7 +20,7 @@ My agent skills and prompts.
 | [parnas-architecture-review](skills/parnas-architecture-review/SKILL.md) | Reconsider and simplify architecture from product needs using Parnas's information-hiding lens. |
 | [simplify](skills/simplify/SKILL.md) | Review a diff for simplifications that reduce code. |
 | [the-master-prompt](skills/the-master-prompt/SKILL.md) | Rethink, simplify, and verify any project using the master prompt. |
-| [push-and-thank](skills/push-and-thank/SKILL.md) | Commit any uncommitted work with rationale, push to the PR branch, and thank the PR author with unquoted short SHAs. |
+| [push-and-thank](skills/push-and-thank/SKILL.md) | Commit any uncommitted work with rationale, push to the PR branch, thank the PR author with unquoted short SHAs, and enable auto-merge by default. |
 
 ## Prompts
 
